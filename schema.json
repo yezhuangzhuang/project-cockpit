@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project cockpit data",
+  "type": "object",
+  "required": [
+    "project",
+    "focus",
+    "requirements",
+    "timeline",
+    "stats"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": [
+        "name"
+      ]
+    },
+    "focus": {
+      "type": "object",
+      "required": [
+        "rid",
+        "requirement",
+        "week",
+        "milestone",
+        "task",
+        "status",
+        "progress"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1
+    },
+    "stats": {
+      "type": "object"
+    },
+    "static": {
+      "type": "array"
+    },
+    "matches": {
+      "type": "array"
+    },
+    "risks": {
+      "type": "array"
+    },
+    "decisions": {
+      "type": "array"
+    }
+  }
+}

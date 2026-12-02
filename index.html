@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>需求驾驶舱</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" id="logo">PC</div>
+      <div>
+        <h1 id="project-name">需求驾驶舱</h1>
+        <p id="project-subtitle">Requirement-first project cockpit</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="health" id="health">加载中</span>
+      <a class="btn ghost" id="status-link" href="#" target="_blank" rel="noreferrer" hidden>状态文档</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="focus">
+      <div class="focus-main">
+        <div class="eyebrow" id="focus-eyebrow">当前服务需求</div>
+        <h2 id="focus-title">项目焦点</h2>
+        <div class="chain" id="focus-chain"></div>
+        <p class="focus-reason" id="focus-reason"></p>
+        <div class="focus-next"><b>下一步</b><span id="focus-next"></span></div>
+        <div class="hero-actions">
+          <a class="btn" href="#requirements">看五条需求</a>
+          <a class="btn ghost" href="#timeline">看需求时间线</a>
+          <a class="btn ghost" href="#data" id="data-link">看数据体检</a>
+        </div>
+      </div>
+      <div class="ring" id="ring" style="--p:0">
+        <div class="ring-inner"><b id="ring-value">0%</b><span id="ring-label">焦点</span></div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="section-head"><h2>五条需求，各自到哪</h2><span class="muted">先看需求，再看周编号</span></div>
+      <div class="req-grid" id="req-grid"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="section-head"><h2>本周到底在干什么</h2><span class="muted">需求 → 里程碑 → 周 → 任务</span></div>
+        <div id="focus-detail"></div>
+      </div>
+      <div class="panel">
+        <div class="section-head"><h2>编号翻译器</h2><span class="muted">以后不再甩裸编号</span></div>
+        <div class="legend">
+          <div><b>R1–R5</b><span>五条需求</span></div>
+          <div><b>E1–E6</b><span>Epic 工作流</span></div>
+          <div><b>W1–W99</b><span>周 cycle</span></div>
+          <div><b>DATA / LOG / COMP / QA / DEC</b><span>工作域</span></div>
+          <div><b>101 / 102 / 103</b><span>任务序号</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head"><h2>需求时间线</h2><span class="muted">每个 W 都能看到它服务哪条需求</span></div>
+      <div class="timeline-wrap"><div id="timeline-body"></div></div>
+    </section>
+
+    <section class="stat-grid" id="stats"></section>
+
+    <section class="two-col" id="data">
+      <div class="panel" id="data-panel">
+        <div class="section-head"><h2>数据体检</h2><span class="muted">静态库 + 对局样本</span></div>
+        <div class="data-summary" id="data-summary"></div>
+        <div class="match-grid" id="matches"></div>
+      </div>
+      <div class="panel">
+        <div class="section-head"><h2>风险</h2><span class="muted">前 4 条</span></div>
+        <div class="risk-list" id="risks"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="decision-panel">
+      <div class="section-head"><h2>决策队列</h2><span class="muted">还没拍板的，不藏</span></div>
+      <div class="decision-list" id="decisions"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="source-note">源：data.js</span>
+    <span>生成：python build.py --input project.json</span>
+    <span id="repo-note"></span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
