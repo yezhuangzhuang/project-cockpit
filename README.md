@@ -65,6 +65,14 @@
 3. Settings → Pages → Deploy from branch → main / root。
 4. 打开 https://USER.github.io/REPO/
 
+## 开源
+
+本项目以 MIT License 开源，可自由复制、修改、商用、再发布。
+
+- License：MIT，见 LICENSE
+- 欢迎 Issue / PR
+- 作为 GitHub Template 可直接新建仓库
+
 ## 适用边界
 
 - 这是展示层，不是任务系统；任务真相仍在你的 Issue/数据库。
